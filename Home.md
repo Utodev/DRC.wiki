@@ -8,7 +8,7 @@
 + [The DSF format](#DSF)
 + [How to compile](#HOWCOMPILE)
 + [Hey! There is no DRB executable](#NODRBEXE)
-+ [Installing PHP]](#PHP)
++ [Installing PHP](#PHP)
 + [Important note](#IMPORTANT)
 + [What about text compression?](#COMPRESSION)
 + [DAADMAKER](#DAADMAKER)
