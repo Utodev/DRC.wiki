@@ -27,122 +27,139 @@ Find latest version at [DRC Releases site](http://www.ngpaws.com/downloads/DAAD/
 
 There are four main reasons:
 
-1. It's native to your OS, no more DOSBOX windows
-2. It applies some specific optimizations, not related to text compressions, which makes the DDB file smaller
-3. You will be able to write MESSAGE "a message text" instead of having to create message n in MTX section and then write MESSAGE n at processes section.
-4. It transparently integrates with [MALUVA](https://github.com/daad-adventure-writer/MALUVA/wiki), a DAAD addon providing very interesting features.
++  It's native to your OS, no more DOSBOX windows
++ It applies some specific optimizations, not related to text compressions, which makes the DDB file smaller
++ You will be able to write MESSAGE "a message text" instead of having to create message n in MTX section and then write MESSAGE n at processes section.
++ It transparently integrates with [MALUVA](https://github.com/daad-adventure-writer/MALUVA/wiki), a DAAD addon providing very interesting features.
 
 ## The DSF format
 
 DRC uses a source format very similar to the original SCE format used by original DAAD compiler (DC), but there are some changes:
 
-1. Character encoding is ISO-8859-1 (Latin1), but is also compatible with Windows-1252. It's a quite more common encoding today, and much preferred 
-   over the very old CP437 (DOS) encoding.
++ Character encoding is ISO-8859-1 (Latin1), but is also compatible with Windows-1252. It's a quite more common encoding today, and much preferred over the very old CP437 (DOS) encoding.
 
-2. #define symbols can have any length, DC was cutting them after 15 characters.
++ #define symbols can have any length, DC was cutting them after 15 characters.
 
-3. STX/MTX/LTX/OTX sections should have the message written between quotes (it doesn't matter if single or double quotes while you use the same at both sides)   
++ STX/MTX/LTX/OTX sections should have the message written between quotes (it doesn't matter if single or double quotes while you use the same at both sides)   
 
 Examples:
 
+```
 \0 "It's dark"
 \1 'You are carrying: '
+```
 
 Any quote similar to those at the sides of the string, which are  inside the string, should be escaped with a backlash. For English it's highly recommended to use double quotes for strings, so  you can write "It's OK" instead of 'It\'s OK'.
 
 Actually, DRC is able to detect a non escaped quote and fix it, so this is actually possible:
 
+```
 \0 'It's dark'
+```
 
 A side effect of that support is DRF will just understand anything between the first quote in the line and the last one is a string, so this:
 
+```
 \0 'It's dark' ; 'Not really'
-
+```
 would get this as the string, ignoring the comment:
 
+```
 >>>It's dark' ; 'Not really<<<
+```
 
 
-
-4. Escape codes use sharp character (#) instead of backslash. For instance you write #k instead of \k. Due to some lucky side effect, \n will still work, but it's the only one (and #n works as well).
++ Escape codes use sharp character (#) instead of backslash. For instance you write #k instead of \k. Due to some lucky side effect, \n will still work, but it's the only one (and #n works as well).
 
 Examples:
 
+```
 /58 "Disk or drive full.#k#n"
+```
 
 Please notice escape codes that used to be a blank space are not really required with the double quotes delimiters, but anyway they still work.
 
-5. the following compiler directives are supported
++ the following compiler directives are supported
 
-- #define xxxxx [value|identifier|expression]
+**#define xxxxx [value|identifier|expression]**
 
+```
 #define fPlayer 38
 #define Columns COLS
 #define fTurnsHi "fTurns+1"
+```
 
-Expressions should be placed in between quotes.
+Please notice expressions should be placed in between quotes, just like in last example above.
 
-- #ifdef/#ifndef  "xxxxx"  
+**#ifdef/#ifndef  "xxxxx"  **
 
+```
 #ifdef "zx"
 #ifndef "8bit"
+```
 
 Please notice #ifdef can be replaced with #if too, but DC expressions like '#IF !zx'  are not valid. Use #ifndef instead.
 
-- #endif 
+**#endif **
 
 Just as for DC
 
-- #else 
+**#else **
 
 You can do:
 
+```
 #ifdef "zx"
 <do something>
 #else
 <do something else>
 #endif
+```
 
-- #extern, #sfx and #int 
+**#extern, #sfx and #int **
 
 #extern "MLV_MSX.BIN"
 
 
-- #incbin, #hex, #dw/#defw and #db/#defb
+**#incbin, #hex, #dw/#defw and #db/#defb**
 
+```
 #incbin "somefile.bin"
 #hex "AF89F5EA"
 #dw 7
 #db COLS
 #db "COLS/2"
+```
 
-(please notice in expressions, results will be truncated to the previous integer value)
+(please notice in expressions, results will be truncated to the previous integer value, so if in last example COLS equals 21, them 10 will be the result in the #db)
 
-- #classic (will be explained later)
+**#classic (will be explained later)**
 
-- #echo 
+**#echo **
 
+```
 #echo "Hello world!"
+```
 
-- #debug (will explain later too)
+**#debug (will explain later too)**
 
-6. DSF don't have a /TOK section
++ DSF format doesn't have a /TOK section
 
-7. In DSF files processes, indirection is marked with @ sign, that is @Player instead of  [Player]
++ In DSF files processes, indirection is marked with @ sign, that is @Player instead of [Player]
 
-8.  You can write messages directly like this
++ You can write messages directly like this
 
 MESSAGE "Hello World!"
 SYSMESS "Help"
 DESC "You are in hole"
 
-The compiler will find a place for that message in a message table, and assign the number automatically.
+The compiler will find a place for that message in a message table, and assign the number automatically. You can still create and use messages the old way if you want.
 
-9. DSF files have /END mark at the end of last process
++ DSF files have **/END** mark at the end of last process
 
-10. Processes entries should have a preceding > sign , see below.
++  Processes entries should have a preceding > sign , see below.
 
-11. Processes Syntax is more flexible all these options are possible (some are quite weird, but possible anyway):
++  Processes Syntax is more flexible all these options are possible (some are quite weird, but possible anyway):
 
 ```
 ; All in one line
@@ -181,20 +198,18 @@ _  AT 7
  2 DONE
 ```
 
-11. The compiler directive #debug will make the compiler accept a new condact named DEBUG. If #debug is not present DEBUG condacts will be just ignored. DEBUG condact is a fake
-condact that will you game reset unless you are running under ZesarUX ZX Spectrum emulator with DAAD debug active. ZesarUX emulator detects that fake condact, and enters step
-by step debugging at that point. You can add as many DEBUG condacts as you want, for debugging purposes, just remember to remove the #debug directive before generating production
-version of your game.
++ The compiler directive #debug will make the compiler accept a new condact named DEBUG. If #debug is not present DEBUG condacts will be just ignored. DEBUG condact is a fake condact that will you game reset unless you are running under ZesarUX ZX Spectrum emulator with DAAD debug active. ZesarUX emulator detects that fake condact, and enters step by step debugging at that point. You can add as many DEBUG condacts as you want, for debugging purposes, just remember to remove the #debug directive before generating production version of your game.
 
-12. The compiler directive #classic affects both backend and front end. By default the new compiler makes several optimizations which at the moment  are experimental. 
++  The compiler directive #classic affects both backend and front end. By default the new compiler makes several optimizations which at the moment  are experimental. 
+
 Those optimizations include mainly two tasks:
 
-+ Optimizations to save space (make a smaller database), not related to text compressing.
-+ Automation which makes the compiler be clever enough to put a message in STX or LTX tables when the MTX table is full and another MESSAGE "a message" condact appears.
+1. Optimizations to save space (make a smaller database), not related to text compressing.
+2. Automation which makes the compiler be clever enough to put a message in STX or LTX tables when the MTX table is full and another MESSAGE "a message" condact appears.
 
 In classic mode, none of those advantages take place.
 
-13. DRC supports synonym sentences, which mean you can write this:
++ DRC supports synonym sentences, which mean you can write this:
 ```
 > UNLOCK GATE
 > OPEN DOOR
@@ -222,7 +237,6 @@ and have the same result than writing this:
 It doesn't only save space in your source file, but also in the final DDB, as DRC is able to detect two entries with same condacts and re-use the code.
 
 You can add as many sentences as you want:
-
 
 ```
 >UNLOCK GATE
