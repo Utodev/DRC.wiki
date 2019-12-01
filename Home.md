@@ -2,6 +2,8 @@
 
 + [Preface](#PREFACE)
 + [Other Tools](#OTHER_TOOLS)
++ [License and copyright](#LICENSE)
++ [Download](#DOWNLOAD)
 
 <a name='PREFACE'></a>
 ## PREFACE     
@@ -21,10 +23,12 @@ The package also includes the following tools:
 + DAADMAKER, a tool which will help you easily create TAP and DSK files for ZX Spectrum.
 + MCRF, a native (Windows, Linux, OSX) replacement for original DAAD MCRF for CPC, which had to be run in CP/M.
 
+<a name='LICENSE'></a>
 ## LICENSE & COPYRIGHT
 
 The compiler is (C) Uto 2018 and it's distributed under the GPL v3 license. Some parts have been greatly inspired in Jose Manuel Ferrer's python interpreter.
 
+<a name='DOWNLOAD'></a>
 ## DOWNLOAD
 
 Find latest version at [DRC Releases site](http://www.ngpaws.com/downloads/DAAD/DRC), make sure you pick the version with the more recent date.
