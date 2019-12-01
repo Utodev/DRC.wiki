@@ -1,9 +1,9 @@
 ## INDEX
 
-[Preface](PREFACE)
-[Other Tools](OTHER_TOOLS)
++ [Preface](#PREFACE)
++ [Other Tools](#OTHER_TOOLS)
 
-<a name='PREFACE' />
+<a name='PREFACE'></a>
 ## PREFACE     
 
 DRC is the new DAAD (Diseñador de Aventuras de Aventuras AD - Aventuras AD adventure designer) compiler, DRC stands for "DAAD Reborn Compiler" and it has two parts:
@@ -13,7 +13,7 @@ DRC is the new DAAD (Diseñador de Aventuras de Aventuras AD - Aventuras AD adve
 
 - The back-end, which takes the .json file and generates the .DDB file.
 
-<a name='OTHER_TOOLS' />
+<a name='OTHER_TOOLS'></a>
 ### OTHER TOOLS
 
 The package also includes the following tools:
