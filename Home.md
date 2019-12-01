@@ -223,11 +223,14 @@ It doesn't only save space in your source file, but also in the final DDB, as DR
 
 You can add as many sentences as you want:
 
+
+```
 >UNLOCK GATE
 >OPEN DOOR
 >OPEN GATES
 >PUSH DOOR
  <condacts>
+```
 
 ## HOW TO COMPILE
 
