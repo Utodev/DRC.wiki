@@ -4,6 +4,16 @@
 + [Other Tools](#OTHER_TOOLS)
 + [License and copyright](#LICENSE)
 + [Download](#DOWNLOAD)
++ [Why should you use DRC?](#WHYUSE)
++ [The DSF format](#DSF)
++ [How to compile](#HOWCOMPILE)
++ [Hey! There is no DRB executable](#NODRBEXE)
++ [Installing PHP]](#PHP)
++ [Important note](#IMPORTANT)
++ [What about text compression?](#COMPRESSION)
++ [DAADMAKER](#DAADMAKER)
++ [MCRF](#MCRF)
++ [Building DRC](#BUILDING)
 
 <a name='PREFACE'></a>
 ## PREFACE     
@@ -33,6 +43,7 @@ The compiler is (C) Uto 2018 and it's distributed under the GPL v3 license. Some
 
 Find latest version at [DRC Releases site](http://www.ngpaws.com/downloads/DAAD/DRC), make sure you pick the version with the more recent date.
 
+<a name='WHYUSE'></a>
 ## WHY SHOULD YOU USE DRC?
 
 There are four main reasons:
@@ -42,6 +53,7 @@ There are four main reasons:
 + You will be able to write MESSAGE "a message text" instead of having to create message n in MTX section and then write MESSAGE n at processes section.
 + It transparently integrates with [MALUVA](https://github.com/daad-adventure-writer/MALUVA/wiki), a DAAD addon providing very interesting features.
 
+<a name='DSF'></a>
 ## The DSF format
 
 DRC uses a source format very similar to the original SCE format used by original DAAD compiler (DC), but there are some changes:
@@ -254,7 +266,7 @@ You can add as many sentences as you want:
 >PUSH DOOR
  <condacts>
 ```
-
+<a name='HOWCOMPILE'></a>
 ## HOW TO COMPILE
 
 1. First we have to call the front end (drf). Syntax is:
@@ -278,13 +290,13 @@ DRF will also create the symbols LAST_OBJECT, LAST_LOCATION, NUM_OBJECTS and NUM
 Please notice MSX2 target is a new target for a new interpreter being developed at the moment (April, 2018).
 
 Examples:
-
+```
 drf msx mygame.dsf
 drf zx plus3 mygame.dsf
 drf c64 mygame.dsf
 drf pc vga mygame.dsf someother.json
 drf msx2 5_8 mygame.dsf
-
+```
 2. Then we have to call the backend, that is made like this:
 
 drb <target> [subtarget] <language> <fichero.json> [output.ddb]
@@ -301,6 +313,7 @@ drb pc vga es mygame.json
 drb msx en mygame.json final.ddb
 ```
 
+<a name='NODRBEXE'></a>
 ### Hey! there is not a drb executable!
 
 You are right, drb is not an executable file, is a PHP script, so you have to call it with php. See below about how to install PHP in your OS.
@@ -313,7 +326,8 @@ php drb.php pc vga es mygame.json
 php drb.php msx en mygame.json final.ddb
 ```
 
-### Installing PHP
+<a name='PHP'></a>
+### INSTALLING PHP
 
 + OSX: since a long time ago php is installed de-facto in all OSX versions, I have checked it was already on Mavericks, so anything newer than that, including latest High Sierra and Mojave include php.
 
@@ -331,7 +345,7 @@ C:\path\to\your\php\installation\php.exe drb.php msx en mygame.json final.ddb
 ```
 Obviously, adding php folder to the path will make your life easier in the long term.
 
-
+<a name='IMPORTANT'></a>
 ## IMPORTANT NOTE
 
 Many of you will tend to include DRF and DRB calls in a batch file, please make sure that batch file checks DRF exit errorlevel, cause if it fails, you would probably 
@@ -345,11 +359,12 @@ In Windows I believe you have to put this after DRF call:
 
 IF ERRORLEVEL 1 EXIT
 
+<a name='COMPRESSION'></a>
 ### HEY! WHAT ABOUT TEXT COMPRESSION?
 The backend compiler includes the tokens included in the default databases for both English and Spanish, so you don't have to care about that. I've worked a bit trying to get better tokens for the current messages, but didn't get any results. Still, DRC saves space compared with DC, but it's because of other optimizations not related with text compression. DRC always  applies compression to MTX and STX sections, in case you don't want that, edit drb.php file and in the line where you can see "advanced" replace that with "basic".
 
 If you need to get the better tokens for a given title you can use [DRT](https://github.com/daad-adventure-writer/DRT) by Jose Manuel Ferrer, a nice tokenizer for DAAD texts which will get the best compression.
-
+<a name='DAADMAKER'></a>
 ## DAADMAKER
 
 DAADMaker will help you create a .TAP file, and  even a .DSK file for your Spectrum. You will need at least the DDB file created by DRC (or DC) 
@@ -372,11 +387,12 @@ daadmaker OUTPUT.TAP DS48IE.P3F GAME.DDB GAME.SDG GAME.SRC MYLOADER.TAP  --> Cre
 
 This package does also include TAP2DSK.TAP, a custom loader which when used your generated tap file is a tap file that , when loaded in a Spectrum +3 (real or emulated), will save the game to disc instead of running the game. Use it to create .DSK file. Please notice this custom loader assumes the game has a loading screen, won't work otherwise.
 
-
+<a name='MCRF'></a>
 ## MCRF
 
 MCRF is described in DAAD's manual , section "4.2.2 The CPC". The version provided in DRC package is just a DOS/LINUX/OSX executable, instead of a CP/M one, which makes things easier.
 
+<a name='BUILDING'></a>
 ## BUILDING DRC
 
 
