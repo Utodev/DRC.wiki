@@ -35,13 +35,10 @@ There are four main reasons:
 ## The DSF format
 
 DRC uses a source format very similar to the original SCE format used by original DAAD compiler (DC), but there are some changes:
-
-+ Character encoding is ISO-8859-1 (Latin1), but is also compatible with Windows-1252. It's a quite more common encoding today, and much preferred over the very old CP437 (DOS) encoding.
-
 ***
-
++ Character encoding is ISO-8859-1 (Latin1), but is also compatible with Windows-1252. It's a quite more common encoding today, and much preferred over the very old CP437 (DOS) encoding.
+***
 + #define symbols can have any length, DC was cutting them after 15 characters.
-
 ***
 + STX/MTX/LTX/OTX sections should have the message written between quotes (it doesn't matter if single or double quotes while you use the same at both sides)   
 
@@ -70,7 +67,6 @@ would get this as the string, ignoring the comment:
 ```
 >>>It's dark' ; 'Not really<<<
 ```
-
 ***
 + Escape codes use sharp character (#) instead of backslash. For instance you write #k instead of \k. Due to some lucky side effect, \n will still work, but it's the only one (and #n works as well).
 
@@ -81,7 +77,6 @@ Examples:
 ```
 
 Please notice escape codes that used to be a blank space are not really required with the double quotes delimiters, but anyway they still work.
-
 ***
 + The following compiler directives are supported
 
@@ -146,15 +141,11 @@ You can do:
 ```
 
 **#debug (will explain later too)**
-
+***
 + DSF format doesn't have a /TOK section
-
 ***
-
 + In DSF files processes, indirection is marked with @ sign, that is @Player instead of [Player]
-
 ***
-
 + You can write messages directly like this
 
 MESSAGE "Hello World!"
@@ -162,10 +153,8 @@ SYSMESS "Help"
 DESC "You are in hole"
 
 The compiler will find a place for that message in a message table, and assign the number automatically. You can still create and use messages the old way if you want.
-
 ***
 + DSF files have **/END** mark at the end of last process
-
 ***
 +  Processes entries should have a preceding > sign , see below.
 ***
