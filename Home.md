@@ -7,7 +7,7 @@ DRC is the new DAAD (Diseñador de Aventuras de Aventuras AD - Aventuras AD adve
 
 - The back-end, which takes the .json file and generates the .DDB file.
 
-#### OTHER TOOLS
+### OTHER TOOLS
 
 
 The package also includes the following tools:
@@ -23,7 +23,7 @@ The compiler is (C) Uto 2018 and it's distributed under the GPL v3 license. Some
 
 Find latest version at [DRC Releases site](http://www.ngpaws.com/downloads/DAAD/DRC), make sure you pick the version with the more recent date.
 
-## WHY USE DRC
+## WHY SHOULD YOU USE DRC?
 
 There are four main reasons:
 
