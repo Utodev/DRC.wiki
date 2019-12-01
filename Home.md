@@ -7,8 +7,10 @@
 + [Why should you use DRC?](#WHYUSE)
 + [The DSF format](#DSF)
 + [How to compile](#HOWCOMPILE)
++ [Fake Condacts](#FAKECONDACTS)
 + [Hey! There is no DRB executable](#NODRBEXE)
 + [Installing PHP](#PHP)
++ [Compiler parameters](#PARAMETERS)
 + [Important note](#IMPORTANT)
 + [What about text compression?](#COMPRESSION)
 + [DAADMAKER](#DAADMAKER)
@@ -313,6 +315,11 @@ drb pc vga es mygame.json
 drb msx en mygame.json final.ddb
 ```
 
+<a name='FAKECONDACTS'></a>
+### Fake Condacts
+
+DRC supports several fake condacts when using MALUVA extension. Please check [MALUVA documentation](https://github.com/daad-adventure-writer/MALUVA/wiki) for better understanding.
+
 <a name='NODRBEXE'></a>
 ### Hey! there is not a drb executable!
 
@@ -344,6 +351,56 @@ ou will have to write
 C:\path\to\your\php\installation\php.exe drb.php msx en mygame.json final.ddb
 ```
 Obviously, adding php folder to the path will make your life easier in the long term.
+
+<a name='PARAMETERS'></a>
+## COMPILER PARAMETERS
+
+### For DRF
+Apart of the parameters detailed before, DRF can accept several options and symbol definition. Any parameter after the JSON file may be an option (starting with a hyphen) or a symbol list.
+
+A symbol list is a way to #define from command line. So if you add a parameter like this (without the quotes): "test,over" it's just like if you add this to the beginning of the code:
+
+```
+#define test 1
+#define over 2
+````
+Make sure you make a comma separated list without spaces in between. If only a symbols is to be defined, just write the symbol. 
+
+Example:
+
+```
+drf msx game.dsf game.json test
+drf msx game.dsf test
+drf msx game.dsf test,over
+```
+
+Also, there are several options that can be added:
+
++ -verbose : will force verbose output
++ -no-semantic: DRF makes some check so the parameters of a condact has some meaning, for instance if you type CARRIED 10, it will check if there is an object with #10, and fail otherwise. This parameters makes DRF ignore those cases and continue. Please notice there is likely the interpreters fail with a runtime error in those cases.
++ -semantic-warnings : similar to the previous one, DRF won't fail on semantic errors, but will warn about them.
++ -force-normal-messages: this parameter will make all XMESSAGE/XMES  (check MALUVA) to be converted to MESSAGE/MES.
+
+### For DRB
+
+DRB supports several options after last parameter:
+
++ -v : verbose output
++ -ch : Prepend C64 header to DDB file (ch stands for 'Commodore header')
++ -3h : Prepend +3 header to DDB file (3h stands for 'Three header')
++ -c  : Forced classic mode
++ -d  : Forced debug mode
++ -np : Forced no padding on padding platforms
++ -p  : Forced padding on non padding platforms
+
+Examples:
+
+```
+php drb zx plus3 es game.json -3h
+php drb c64 en game.json mygame.ddb -ch
+php drb pc vga en game.json mygame.ddb -c -v
+```  
+ 
 
 <a name='IMPORTANT'></a>
 ## IMPORTANT NOTE
