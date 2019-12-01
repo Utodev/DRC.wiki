@@ -322,46 +322,45 @@ IF ERRORLEVEL 1 EXIT
 ## HEY! WHAT ABOUT TEXT COMPRESSION?
 The backend compiler includes the tokens included in the default databases for both English and Spanish, so you don't have to care about that. I've worked a bit trying to get better tokens for the current messages, but didn't get any results. Still, DRC saves space compared with DC, but it's because of other optimizations not related with text compression. DRC always  applies compression to MTX and STX sections, in case you don't want that, edit drb.php file and in the line where you can see "advanced" replace that with "basic".
 
-If you need to get the better tokens for a given title you can use 
+If you need to get the better tokens for a given title you can use [DRT](https://github.com/daad-adventure-writer/DRT) by Jose Manuel Ferrer, a nice tokenizer for DAAD texts which will get the best compression.
 
-DAADMAKER
-=========
+# DAADMAKER
+
 DAADMaker will help you create a .TAP file, and  even a .DSK file for your Spectrum. You will need at least the DDB file created by DRC (or DC) 
 and the chosen interpreter (DS48IS.P3F for Spanish,  DS48IE.P3F for English).
 
 You can also add (optional):
 
-- A graphics+charset database, created by DG, in .SDG format. If you don't provide one, daadmaker will add one with no graphics, and with default charset.
-- A loading screen in .SCR format. If you don't provide one the game won't have a loading screen but will work anyway.
-- A custom loader. If you don't like the BASIC loader daadmaker provides, just create one and save a TAP file with it, and tell daadmaker to use it. Make sure
++ A graphics+charset database, created by DG, in .SDG format. If you don't provide one, daadmaker will add one with no graphics, and with default charset.
++ A loading screen in .SCR format. If you don't provide one the game won't have a loading screen but will work anyway.
++ A custom loader. If you don't like the BASIC loader daadmaker provides, just create one and save a TAP file with it, and tell daadmaker to use it. Make sure
   the custom loader contains three LOAD""CODE, or four in case you add a loading screen.
   
 For instance, you can do:
-
+```
 daadmaker OUTPUT.TAP DS48IE.P3F GAME.DDB GAME.SDG PANTALLA.SRC   --> Creates OUTPUT.TAP with GAME.DDB, GAME.SDG and GAME.SCR
 daadmaker OUTPUT.TAP DS48IE.P3F GAME.DDB --> Creates OUTPUT.TAP with GAME.DDB, default font, no graphics and no loading screen.
 daadmaker OUTPUT.TAP DS48IE.P3F GAME.DDB GAME.SCR --> Creates OUTPUT.TAP with GAME.DDB, default font, no graphics and GAME.SCR as loading screen.
 daadmaker OUTPUT.TAP DS48IE.P3F GAME.DDB GAME.SDG GAME.SRC MYLOADER.TAP  --> Creates OUTPUT.TAP with GAME.DDB, GAME.SDG and GAME.SCR, using MYLOADER.TAP as BASIC loader.
+```
 
-This package does also include TAP2DSK.TAP, a custom loader which when used your generated tap file is a tap file that , when loaded in a Spectrum +3 (real or emulated), will save the game to disc instead
-of running the game. Use it to create .DSK file. Please notice this custom loader assumes the game has a loading screen, won't work otherwise.
+This package does also include TAP2DSK.TAP, a custom loader which when used your generated tap file is a tap file that , when loaded in a Spectrum +3 (real or emulated), will save the game to disc instead of running the game. Use it to create .DSK file. Please notice this custom loader assumes the game has a loading screen, won't work otherwise.
 
 
-MCRF
-====
+# MCRF
 
-MCRF is described in DAAD's manual , section "4.2.2 The CPC".
+MCRF is described in DAAD's manual , section "4.2.2 The CPC". The version provided in DRC package is just a DOS/LINUX/OSX executable, instead of a CP/M one, which makes things easier.
 
-BUILDING DRC
-============
+# BUILDING DRC
+
 
 To compile just download freepascal and run:
 
-fpc DRF.pas
+```fpc DRF.pas```
 
 In case you need to change the lexer file (DSF.l) delete file lexer.pas and update it by running:
 
-plex DSF.l lexer.pas
+```plex DSF.l lexer.pas```
 
 Plex is usually included with freepascal. Make sure you have installed both fpc and fpc-src packages.
 
