@@ -22,8 +22,7 @@
 
 DRC is the new DAAD (Diseñador de Aventuras de Aventuras AD - Aventuras AD adventure designer) compiler, DRC stands for "DAAD Reborn Compiler" and it has two parts:
 
-- The front-end, which takes a .DSF file (DAAD Source File), a format very similar to SCE but not the same, and generates a .json file which 
-  contains all the information of the game.
+- The front-end, which takes a .DSF file (DAAD Source File), a format very similar to SCE but not the same, and generates a .json file which  contains all the information of the game.
 
 - The back-end, which takes the .json file and generates the .DDB file.
 
