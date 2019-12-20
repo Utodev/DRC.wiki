@@ -52,7 +52,7 @@ There are four main reasons:
 +  It's native to your OS, no more DOSBOX windows
 + It applies some specific optimizations, not related to text compressions, which makes the DDB file smaller
 + You will be able to write MESSAGE "a message text" instead of having to create message n in MTX section and then write MESSAGE n at processes section.
-+ It transparently integrates with [MALUVA](https://github.com/daad-adventure-writer/MALUVA/wiki), a DAAD addon providing very interesting features.
++ It transparently integrates with [MALUVA](https://github.com/daad-adventure-writer/MALUVA/wiki), a DAAD addon providing very interesting features. You can use the X condacts (XMESSAGE, XPICTURE, XPLAY, etc.) instead of using more complicated EXTERN calls.
 
 <a name='DSF'></a>
 ## The DSF format
