@@ -57,11 +57,7 @@ There are four main reasons:
 MESSAGE "Blah blah blah"
 ```
 
-instead of having to create message n in MTX section and then write this in processes.
-
-```
-MESSAGE n
-``` 
+instead of having to create message in MTX section and then refer it by number in processes.
 
 You can still use numbered messages if it's more convenient at some point though.
 
