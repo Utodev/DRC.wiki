@@ -61,7 +61,10 @@ instead of having to create message n in MTX section and then write
 
 ```
 MESSAGE n
-``` at processes section.
+``` 
+
+at processes section. You can still use numbered messages if it's more convenient at some point.
+
 + It transparently integrates with [MALUVA](https://github.com/daad-adventure-writer/MALUVA/wiki), a DAAD addon providing very interesting features. You can use the X condacts (XMESSAGE, XPICTURE, XPLAY, etc.) instead of using more complicated EXTERN calls.
 
 <a name='DSF'></a>
