@@ -448,6 +448,8 @@ daadmaker OUTPUT.TAP DS48IE.P3F GAME.DDB GAME.SDG GAME.SRC MYLOADER.TAP  --> Cre
 
 This package does also include TAP2DSK.TAP, a custom loader which when used your generated tap file is a tap file that , when loaded in a Spectrum +3 (real or emulated), will save the game to disc instead of running the game. Use it to create .DSK file. Please notice this custom loader assumes the game has a loading screen, won't work otherwise.
 
+DAADMAKER does also now support changing the game character font. You will need a 2048 bytes file, 8 bytes per character, 256 characters. Please take in mind DAAD in the Spectrum uses a 6x8 character set, so despite each of your characters has 8 bits per scanline to define, make sure you don't use the two rightmost ones (and even the third rightmost one if you want to have some space between characters). This feature is experimental.
+
 <a name='MCRF'></a>
 ## MCRF
 
