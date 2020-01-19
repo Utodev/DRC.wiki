@@ -455,6 +455,8 @@ DAADMAKER does also now support changing the game character font. You will need 
 
 MCRF is described in DAAD's manual , section "4.2.2 The CPC". The version provided in DRC package is just a DOS/LINUX/OSX executable, instead of a CP/M one, which makes things easier.
 
+Apart of what is described there, the new MCRF supports an additional parameter: a CHR file can be specified in order to replace the charset. A CHR file must be a 2048 bytes long file, using 8 bytes per each 256 chars. Spanish characters are located from character 16 to 31.
+
 <a name='BUILDING'></a>
 ## Building DRC
 
