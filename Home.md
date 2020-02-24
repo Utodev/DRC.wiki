@@ -16,6 +16,7 @@
 + [DAADMAKER](#DAADMAKER)
 + [MCRF](#MCRF)
 + [Building DRC](#BUILDING)
++ [Support me](#donate)
 
 <a name='PREFACE'></a>
 ## Preface     
@@ -471,3 +472,6 @@ In case you need to change the lexer file (DSF.l) delete file lexer.pas and upda
 
 Plex is usually included with freepascal. Make sure you have installed both fpc and fpc-src packages.
 
+<a name='donate'</a>
+## Support me
+Well, honestly I do this for fun, so I don't really need support. If anyway you want to support me somehow you can send me a copy of your games (either digital or physical), or as last option, just [buy me a beer.](https://www.paypal.com/cgi-bin/webscr?cmd=_donations&business=csanchez71%40gmail.com&item_name=Beer&currency_code=EUR&source=url)
