@@ -464,7 +464,7 @@ Apart of what is described there, the new MCRF supports an additional parameter:
 
 To compile just download freepascal and run:
 
-```fpc DRF.pas```
+```fpc drf.pas```
 
 In case you need to change the lexer file (DSF.l) delete file lexer.pas and update it by running:
 
