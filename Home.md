@@ -170,6 +170,17 @@ You can do:
 #echo "Hello world!"
 ```
 
+** #include
+
+```
+#include includefile.dsf
+```
+
+Please notice #include should be at the start of a line, and file name is not in between quotes.
+
+Nested includes are not allowed.
+
+
 **#debug (will explain later too)**
 ***
 + DSF format doesn't have a /TOK section
